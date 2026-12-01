@@ -240,6 +240,7 @@ export const projects: Project[] = [
     meta: [
       { label: "무엇", value: "NVIDIA의 LLM 레드티밍 도구" },
       { label: "결과", value: "PR 3건 병합" },
+      { label: "작업 방식", value: "Claude Code와 함께" },
     ],
     links: [
       { label: "PR #2305", href: "https://github.com/NVIDIA/garak/pull/2305" },
@@ -304,7 +305,7 @@ export const projects: Project[] = [
         title: "배운 것",
         content: [
           p(
-            "평가 도구가 내는 결과도 한 번은 직접 확인해야 한다는 걸 알았습니다. 처음 기여하는 저장소였는데, 재현 코드와 실패하는 테스트를 같이 올리니 리뷰가 빨랐습니다. 코드 작성에는 Claude Code의 도움을 받았고 PR에도 밝혔습니다. 문제를 발견하고 원인을 확인하고 테스트로 증명하는 일은 제가 했습니다.",
+            "평가 도구가 내는 결과도 한 번은 직접 확인해야 한다는 걸 알았습니다. 처음 기여하는 저장소였는데, 재현 코드와 실패하는 테스트를 같이 올리니 리뷰가 빨랐습니다. garak 기여는 처음부터 Claude Code와 함께 했고, PR마다 AI 도움을 받았다고 밝혔습니다. 올리기 전에는 바뀐 줄을 모두 직접 읽고 테스트를 직접 돌려 확인했습니다.",
           ),
         ],
       },
@@ -331,6 +332,7 @@ export const projects: Project[] = [
     meta: [
       { label: "무엇", value: "Presidio가 한국어 문서에서 놓치는 개인정보를 찾아 가리는 패키지" },
       { label: "역할", value: "개인, 원인 분석부터 PyPI 배포까지" },
+      { label: "작업 방식", value: "Claude Code와 함께" },
       {
         label: "기술",
         value:
@@ -421,7 +423,7 @@ export const projects: Project[] = [
         title: "배운 것",
         content: [
           p(
-            "공개하고 나서야 업스트림에 같은 이슈가 있다는 걸 알았습니다. 다음에는 고치기 전에 업스트림 이슈부터 찾아보려고 합니다.",
+            "공개하고 나서야 업스트림에 같은 이슈가 있다는 걸 알았습니다. 다음에는 고치기 전에 업스트림 이슈부터 찾아보려고 합니다. presidio-ko와 Presidio PR 작업은 모두 Claude Code와 함께 했습니다.",
           ),
         ],
       },
