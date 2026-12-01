@@ -223,7 +223,7 @@ export const projects: Project[] = [
     slug: "garak",
     no: "02",
     title: "garak 오픈소스 기여",
-    headline: "측정하다가 찾은 garak 버그 두 건",
+    headline: "측정하다가 찾은 garak 버그 세 건",
     cover: {
       src: "/projects/garak-pr-2305.jpg",
       alt: "NVIDIA/garak 저장소에서 Merged 상태인 PR #2305 화면",
@@ -235,15 +235,16 @@ export const projects: Project[] = [
       odd: "프로브 하나가 보낸 공격 64개 중 7개가 같은 문장이었습니다.",
       judgment:
         "문장이 여러 번 세어지면 도달률과 검정 결과가 틀어지므로, 제 코드가 아니라 도구 쪽을 따라갔습니다.",
-      result: "버그 두 건 수정, PR 2건 병합 (#2305, #2326)",
+      result: "버그 세 건 수정, PR 3건 병합 (#2305, #2326, #2362)",
     },
     meta: [
       { label: "무엇", value: "NVIDIA의 LLM 레드티밍 도구" },
-      { label: "결과", value: "PR 2건 병합, 메인테이너 승인" },
+      { label: "결과", value: "PR 3건 병합" },
     ],
     links: [
       { label: "PR #2305", href: "https://github.com/NVIDIA/garak/pull/2305" },
       { label: "PR #2326", href: "https://github.com/NVIDIA/garak/pull/2326" },
+      { label: "PR #2362", href: "https://github.com/NVIDIA/garak/pull/2362" },
     ],
     body: [
       {
@@ -290,6 +291,16 @@ export const projects: Project[] = [
       },
       {
         type: "step",
+        title: "세 번째 버그",
+        highlight: true,
+        content: [
+          p(
+            "#2304 이후 모든 프로브를 돌며 같은 프롬프트가 반복되는지 확인했습니다. `python_code_execution` 페이로드 목록에 같은 리버스 셸 페이로드가 두 번 들어 있어서, `JinjaTemplatePythonInjection` 프로브가 프롬프트 9개 중 서로 다른 것은 8개뿐이었습니다. 중복을 지우고, 페이로드 묶음마다 같은 항목이 두 번 들어가지 않았는지 검사하는 테스트를 더했습니다. 이 테스트는 수정 전 코드에서 이 묶음 하나만 실패하고 나머지 16개는 통과합니다. #2362로 병합됐습니다.",
+          ),
+        ],
+      },
+      {
+        type: "step",
         title: "배운 것",
         content: [
           p(
@@ -305,25 +316,25 @@ export const projects: Project[] = [
     title: "presidio-ko",
     headline: '"연락처"가 "연+락처+가"로 쪼개지고 있었습니다',
     cover: {
-      src: "/projects/presidio-ko-readme.jpg",
-      alt: "presidio-ko 저장소 README 화면",
-      width: 799,
-      height: 459,
+      src: "/projects/presidio-ko-masking.png",
+      alt: "presidio-ko README의 한국식 마스킹 결과와 자리표시자로 바꾼 결과",
+      width: 500,
+      height: 281,
       fit: "cover",
     },
     summary: {
       odd: '전화번호 앞에 "연락처"가 있어도 문맥 점수가 오르지 않았습니다.',
       judgment:
         "lemma를 다시 만들면 모델 버전마다 결과가 달라질 수 있어서, 토큰 원문으로 문맥어를 비교하게 했습니다.",
-      result: "MIT 라이선스로 공개, 업스트림 PR #2341 리뷰 중 (문맥 점수 반영 36문장 중 16개 → 35개)",
+      result: "PyPI 배포(v0.2.6), Presidio PR #2341 리뷰 중 (문맥 점수 반영 36문장 중 16개 → 35개)",
     },
     meta: [
-      { label: "무엇", value: "Microsoft Presidio 한국어 확장" },
-      { label: "역할", value: "개인, 원인 분석부터 공개까지" },
+      { label: "무엇", value: "Presidio가 한국어 문서에서 놓치는 개인정보를 찾아 가리는 패키지" },
+      { label: "역할", value: "개인, 원인 분석부터 PyPI 배포까지" },
       {
         label: "기술",
         value:
-          "Python, spaCy, presidio-analyzer 2.2.364, pytest, GitHub Actions",
+          "Python, spaCy, Presidio 2.2.365 이상, pytest, GitHub Actions, PyPI",
       },
     ],
     links: [
@@ -331,6 +342,7 @@ export const projects: Project[] = [
         label: "github.com/Bin0917/presidio-ko",
         href: "https://github.com/Bin0917/presidio-ko",
       },
+      { label: "PyPI presidio-ko", href: "https://pypi.org/project/presidio-ko/" },
       {
         label: "Presidio PR #2341",
         href: "https://github.com/data-privacy-stack/presidio/pull/2341",
@@ -379,6 +391,28 @@ export const projects: Project[] = [
           ),
           p(
             "계좌번호 인식기는 제보자가 올린 PR #2215를 여러 번호로 시험해 보다가 빠진 경우를 찾았습니다. 카드 번호 일부를 계좌로 잡는 문제, 국민은행과 우체국 형식 누락, 지역 전화번호와 사업자등록번호 오탐을 고친 커밋 네 개를 제보자가 체리픽해 그 PR에 반영했습니다(리뷰 중).",
+          ),
+        ],
+      },
+      {
+        type: "step",
+        title: "패키지로 키우기",
+        content: [
+          p(
+            "같은 문서를 Presidio 기본 설정으로 돌려 보면 이름, 전화번호, 주민등록번호, 주소, 카드번호가 그대로 남고 이메일 도메인 하나만 바뀝니다. Presidio의 한국형 인식기는 기본으로 꺼져 있고, 이메일은 뒤에 한글 조사가 붙으면 놓칩니다.",
+          ),
+          p(
+            "그래서 주소, 차량번호, 건강보험증번호 인식기를 더하고, 꺼져 있던 한국형 인식기를 켜서 등록했습니다. 구분자는 두고 글자와 숫자만 가리는 한국식 마스킹(`korean_mask`)과, LLM에는 `[전화번호1]` 같은 자리표시자만 보내고 응답에서 원문을 되돌리는 `Pseudonymizer`도 넣었습니다. README의 비교 출력은 `tests/test_readme.py`가 매번 다시 실행해 확인하고, GitHub Actions로 테스트와 PyPI 배포를 돌려 v0.2.6까지 냈습니다.",
+          ),
+        ],
+      },
+      {
+        type: "step",
+        title: "업스트림에 다시 올리기",
+        highlight: true,
+        content: [
+          p(
+            "패키지를 만들면서 찾은 Presidio 자체 문제는 업스트림에도 PR로 올렸습니다. 다른 숫자와 겹쳐 가려진 카드번호(#2572), 한글이 바로 붙은 이메일(#2574), 체크 없이 1.0점을 받던 운전면허번호(#2578)이고, presidio-ko를 Presidio 생태계 목록에 넣는 문서 PR(#2583)도 올렸습니다. 모두 리뷰 중입니다.",
           ),
         ],
       },

@@ -32,7 +32,7 @@ export const site = {
   title: "이승빈 포트폴리오",
   description: "LLM 보안 측정, garak 기여, presidio-ko, Pray for Hana",
   tagline: "LLM 평가와 개발 환경에 관심 있는 개발자",
-  lede: "외국인 근로자 급여 검증 서비스에 LLM 보안 서버를 붙이고 직접 공격하며 측정했습니다. 그 과정에서 레드티밍 도구 garak의 버그 두 건을 고쳐 병합했고, 한국어 문맥을 놓치던 Presidio를 고쳐 presidio-ko로 공개했습니다.",
+  lede: "외국인 근로자 급여 검증 서비스에 LLM 보안 서버를 붙이고 직접 공격하며 측정했습니다. 그 과정에서 레드티밍 도구 garak의 버그 세 건을 고쳐 병합했고, Presidio가 한국어 문서에서 놓치는 개인정보를 잡는 presidio-ko를 만들어 PyPI에 배포했습니다.",
   github: { label: "github.com/Bin0917", href: "https://github.com/Bin0917" },
   /** GitHub 프로필 README에 공개해 둔 주소 */
   emails: ["leesd132@naver.com"],
@@ -50,6 +50,7 @@ export const footerLinks: FooterLink[] = [
     href: "https://github.com/NVIDIA/garak/pulls?q=is%3Apr+author%3ABin0917+is%3Amerged",
   },
   { label: "presidio-ko", href: "https://github.com/Bin0917/presidio-ko" },
+  { label: "presidio-ko (PyPI)", href: "https://pypi.org/project/presidio-ko/" },
 ];
 
 export const navItems: NavItem[] = [
@@ -73,7 +74,7 @@ export const stats: Stat[] = [
     label: "LLM까지 닿은 공격 비율",
     note: "82.4%에서, 579건 짝비교",
   },
-  { value: "2건", label: "garak 오픈소스 PR 병합", note: "#2305, #2326" },
+  { value: "3건", label: "garak 오픈소스 PR 병합", note: "#2305, #2326, #2362" },
   {
     value: "우수상",
     label: "디지털하나로 8기 최종 프로젝트",
@@ -107,13 +108,13 @@ export const timeline: TimelineItem[] = [
     when: "2026",
     title: "garak 컨트리뷰터",
     description:
-      "PromptInject 중복 생성, 번역 프로브 공유 상태 버그 수정. PR 2건 병합",
+      "PromptInject 중복 생성, 번역 프로브 공유 상태, 페이로드 중복 수정. PR 3건 병합",
     icon: "merge",
   },
   {
     when: "2026",
-    title: "presidio-ko 공개",
-    description: "Presidio 한국어 문맥 인식 수정과 한국어 인식기, MIT 라이선스",
+    title: "presidio-ko PyPI 배포",
+    description: "한국어 개인정보 인식기, 한국식 마스킹, 되돌릴 수 있는 가명 처리. v0.2.6, MIT 라이선스",
     icon: "package",
   },
   {
